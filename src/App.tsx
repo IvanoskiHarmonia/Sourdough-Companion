@@ -1,3 +1,4 @@
+import StepHelp from "./StepHelp";
 import Schedule from "./BakingSchedule";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
@@ -1010,7 +1011,14 @@ export default function App() {
                                 {String(index + 1).padStart(2, "0")}
                               </span>
                               <div>
-                                <h3>{step.title}</h3>
+                                {step.id === "bulk" || step.id === "shape" ? (
+                                  <div className="step-title-with-help">
+                                    <h3>{step.title}</h3>
+                                    <StepHelp stepId={step.id} />
+                                  </div>
+                                ) : (
+                                  <h3>{step.title}</h3>
+                                )}
                                 <p>{step.text}</p>
                                 {step.tip && (
                                   <p className="step-tip">{step.tip}</p>
@@ -1108,7 +1116,17 @@ export default function App() {
                             }
                             size={38}
                           />
-                          <h2>{step.title}</h2>
+                          {baseStep.id === "bulk" || baseStep.id === "shape" ? (
+                            <div className="step-title-with-help">
+                              <h2>{step.title}</h2>
+                              <StepHelp
+                                key={baseStep.id}
+                                stepId={baseStep.id}
+                              />
+                            </div>
+                          ) : (
+                            <h2>{step.title}</h2>
+                          )}
                           {step.ingredients && (
                             <div className="step-ingredients">
                               {step.ingredients.map((i) => (
